@@ -96,7 +96,7 @@ export function AboutUsPage() {
                 {paragraph}
               </p>
             ))}
-            <Link href={CLINIC.pages.appointments} className="clinic-btn-primary inline-block px-8 py-3 text-sm">
+            <Link href={CLINIC.pages.book} className="clinic-btn-primary inline-block px-8 py-3 text-sm">
               Schedule your consultation
             </Link>
           </div>
@@ -266,7 +266,7 @@ export function AboutUsPage() {
       <section className="bg-[var(--clinic-surface)] py-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-[var(--clinic-muted)]">Ready to book your visit?</p>
-          <Link href={CLINIC.pages.appointments} className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
+          <Link href={CLINIC.pages.book} className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
             Request an appointment
           </Link>
         </div>

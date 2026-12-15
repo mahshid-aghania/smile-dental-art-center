@@ -28,7 +28,7 @@ function BookCta() {
   return (
     <div className="mt-10 rounded-xl border border-[var(--clinic-border)] bg-[var(--clinic-surface)] p-6 text-center">
       <p className="text-[var(--clinic-muted)]">Ready to book your visit?</p>
-      <Link href="/appointments" className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
+      <Link href="/book" className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
         Request an appointment
       </Link>
     </div>
@@ -113,6 +113,13 @@ export function ClinicPageView({ path, page }: ClinicPageViewProps) {
       {/* Booking intent first: render the request form above the preparation copy. */}
       {showAppointmentForm && (
         <div className="mt-8">
+          <p className="mb-6 text-[var(--clinic-muted)]">
+            Prefer to choose an open time?{" "}
+            <Link href="/book" className="clinic-link">
+              Pick a time and request it on WhatsApp
+            </Link>
+            , or use the form below.
+          </p>
           <h2 className="clinic-heading mb-6 text-2xl font-semibold text-[var(--clinic-navy)]">
             Online appointment request
           </h2>

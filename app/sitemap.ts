@@ -13,6 +13,7 @@ function priorityFor(route: string): number {
   // Top-level service/landing pages rank higher than deep articles.
   if (route.startsWith(`${PILLAR_PATH}/`)) return 0.8;
   if (route.startsWith("/dental-services")) return 0.8;
+  if (route === "/book") return 0.8;
   if (route.startsWith("/about-us") || route.startsWith("/contact")) return 0.7;
   if (route.startsWith(`${BLOG_BASE}/`)) return 0.6;
   return 0.6;
@@ -21,7 +22,7 @@ function priorityFor(route: string): number {
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const staticRoutes = ["/", PILLAR_PATH, BLOG_BASE];
+  const staticRoutes = ["/", "/book", PILLAR_PATH, BLOG_BASE];
   // Exclude slugs that permanently redirect elsewhere so the sitemap only
   // advertises final canonical URLs (see lib/clinic/redirects.ts).
   const clinicRoutes = getAllClinicSlugs()
@@ -43,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: now,
-    changeFrequency: route === "/" || route === BLOG_BASE ? "weekly" : "monthly",
+    changeFrequency: route === "/" || route === BLOG_BASE || route === "/book" ? "weekly" : "monthly",
     priority: priorityFor(route),
   }));
 }

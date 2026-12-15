@@ -16,7 +16,7 @@ export function StickyActionBar() {
           Call
         </a>
         <Link
-          href={CLINIC.pages.appointments}
+          href={CLINIC.pages.book}
           className="clinic-btn-primary flex min-h-12 items-center justify-center gap-2 text-sm"
         >
           <CalendarDays className="size-4" aria-hidden />

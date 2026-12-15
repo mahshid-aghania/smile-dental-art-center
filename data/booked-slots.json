@@ -1,0 +1,6 @@
+{
+  "timeZone": "America/Toronto",
+  "minutes": 60,
+  "note": "Holds are wall-clock start times in America/Toronto. Each hold lasts 60 minutes. Times only. There are no patient names.",
+  "bookings": []
+}

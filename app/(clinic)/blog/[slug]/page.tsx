@@ -169,7 +169,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               (905) 604-7330
             </a>{" "}
             or{" "}
-            <Link href="/appointments" className="clinic-link font-medium">
+            <Link href="/book" className="clinic-link font-medium">
               book online
             </Link>
             .
@@ -188,7 +188,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Book an appointment
               </p>
               <Link
-                href="/appointments"
+                href="/book"
                 className="clinic-btn-primary block py-3 text-center text-sm"
               >
                 Request a visit

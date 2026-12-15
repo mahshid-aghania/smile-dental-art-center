@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import { HERO_SLIDES } from "@/lib/clinic/content";
+import { CLINIC, HERO_SLIDES } from "@/lib/clinic/content";
 import { cn } from "@/lib/utils";
 
 export function HeroCarousel() {
@@ -61,7 +61,7 @@ export function HeroCarousel() {
           <p className="text-lg font-bold text-[var(--clinic-navy)]">{slide.ctaTitle}</p>
           <p className="text-sm text-[var(--clinic-muted)]">{slide.ctaSubtitle}</p>
           <Link
-            href="#appointment"
+            href={CLINIC.pages.book}
             className="clinic-btn-primary mt-4 inline-block px-6 py-2.5 text-sm"
           >
             {slide.ctaLabel}
