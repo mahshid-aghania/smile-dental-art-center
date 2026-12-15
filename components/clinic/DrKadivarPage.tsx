@@ -10,11 +10,29 @@ import {
   DR_KADIVAR_OFFICE_IMAGES,
 } from "@/lib/clinic/dr-kadivar";
 
-function PortraitImage({ src, alt }: { src: string; alt: string }) {
+function PortraitImage({
+  src,
+  alt,
+  width,
+  height,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  priority?: boolean;
+}) {
   return (
-    <div className="relative mx-auto aspect-[2/3] w-full max-w-md overflow-hidden rounded-2xl shadow-xl ring-1 ring-[var(--clinic-border)]">
-      <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 1024px) 90vw, 40vw" priority />
-    </div>
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      priority={priority}
+      sizes="(max-width: 1024px) 90vw, 40vw"
+      className="mx-auto aspect-[2/3] h-auto w-full max-w-md rounded-2xl object-cover shadow-xl ring-1 ring-[var(--clinic-border)]"
+    />
   );
 }
 
@@ -23,7 +41,13 @@ export function DrKadivarPage() {
     <>
       <section className="py-12 lg:py-16">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <PortraitImage src={DR_KADIVAR_IMAGES.portrait} alt="Dr. Neda Kadivar, dentist in Markham" />
+          <PortraitImage
+            src={DR_KADIVAR_IMAGES.portrait.src}
+            alt={DR_KADIVAR_IMAGES.portrait.alt}
+            width={DR_KADIVAR_IMAGES.portrait.width}
+            height={DR_KADIVAR_IMAGES.portrait.height}
+            priority
+          />
 
           <div className="space-y-6">
             <h1 className="clinic-heading text-3xl font-semibold text-[var(--clinic-navy)] sm:text-4xl">
@@ -70,8 +94,10 @@ export function DrKadivarPage() {
       <section className="bg-[var(--clinic-surface)] py-12 lg:py-16">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <PortraitImage
-            src={DR_KADIVAR_IMAGES.secondary}
-            alt="Dr. Neda Kadivar providing dental care in Markham"
+            src={DR_KADIVAR_IMAGES.secondary.src}
+            alt={DR_KADIVAR_IMAGES.secondary.alt}
+            width={DR_KADIVAR_IMAGES.secondary.width}
+            height={DR_KADIVAR_IMAGES.secondary.height}
           />
 
           <div className="space-y-8">
