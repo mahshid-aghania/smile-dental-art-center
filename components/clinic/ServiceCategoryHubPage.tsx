@@ -68,7 +68,7 @@ export function ServiceCategoryHubPage({
                   Our Services
                 </Link>
                 <Link
-                  href={CLINIC.pages.appointments}
+                  href={CLINIC.pages.book}
                   className="clinic-btn-primary inline-block px-5 py-2.5 text-sm"
                 >
                   Appointment Request

@@ -105,7 +105,7 @@ export function LocalServiceLandingPage({ page }: LocalServiceLandingPageProps) 
         {/* Booking CTA */}
         <div className="mt-6 text-center">
           <Link
-            href="/appointments"
+            href="/book"
             className="clinic-btn-primary inline-block px-8 py-3 text-sm"
           >
             Request an Appointment

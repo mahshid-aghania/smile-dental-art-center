@@ -198,7 +198,7 @@ export function DrKadivarPage() {
                 <strong className="text-[var(--clinic-navy)]">family dentist in Markham</strong>?
                 Contact Smile Dental Arts Centre to schedule your appointment with Dr. Neda Kadivar.
                 Whether you need a check-up or Invisalign, we&apos;re here to help. Call us or{" "}
-                <Link href={CLINIC.pages.appointments} className="clinic-link">
+                <Link href={CLINIC.pages.book} className="clinic-link">
                   book online
                 </Link>{" "}
                 now! Explore dental programs at the{" "}
@@ -213,7 +213,7 @@ export function DrKadivarPage() {
                 .
               </p>
               <Link
-                href={CLINIC.pages.appointments}
+                href={CLINIC.pages.book}
                 className="clinic-btn-primary mt-6 inline-block px-8 py-3 text-sm"
               >
                 Make Appointment

@@ -18,7 +18,7 @@ export function BookingCta({
         <p className="mx-auto mt-4 max-w-xl text-slate-300 text-pretty">{subtitle}</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href={CLINIC.pages.appointments}
+            href={CLINIC.pages.book}
             className="clinic-btn-primary inline-block px-8 py-3 text-sm"
           >
             Book a Consultation

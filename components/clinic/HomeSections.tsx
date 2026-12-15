@@ -274,7 +274,7 @@ export function ServiceIconsSection() {
           Our clients are our priority. More details about our services by clicking on each icon.
         </p>
         <Link
-          href={CLINIC.pages.appointments}
+          href={CLINIC.pages.book}
           className="clinic-btn-primary mt-8 inline-block px-8 py-3 text-sm"
         >
           Request Appointment
@@ -311,7 +311,11 @@ export function AppointmentSection() {
           </h2>
           <p className="mt-4 text-[var(--clinic-muted)]">
             Easily set up your next dental visit at your convenience through our online appointment
-            request form. Your vibrant smile is just a click away!
+            request form. Your vibrant smile is just a click away! Or{" "}
+            <Link href={CLINIC.pages.book} className="clinic-link">
+              pick an open time
+            </Link>
+            .
           </p>
           <p className="mt-6 text-sm font-semibold text-[var(--clinic-navy)]">Booking</p>
         </div>

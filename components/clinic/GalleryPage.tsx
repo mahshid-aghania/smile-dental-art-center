@@ -121,7 +121,7 @@ export function GalleryPage() {
 
       <div className="mt-12 rounded-xl border border-[var(--clinic-border)] bg-[var(--clinic-surface)] p-6 text-center">
         <p className="text-[var(--clinic-muted)]">Ready to transform your smile?</p>
-        <Link href={CLINIC.pages.appointments} className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
+        <Link href={CLINIC.pages.book} className="clinic-btn-primary mt-4 inline-block px-8 py-3 text-sm">
           Book a consultation
         </Link>
       </div>

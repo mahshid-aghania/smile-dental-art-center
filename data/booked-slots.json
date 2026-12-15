@@ -1,0 +1,12 @@
+{
+  "timeZone": "America/Toronto",
+  "minutes": 60,
+  "note": "Holds are wall-clock start times in America/Toronto. Each hold lasts 60 minutes. Times only. There are no patient names.",
+  "bookings": [
+    { "date": "2026-12-16", "start": "14:00", "minutes": 60 },
+    { "date": "2026-12-18", "start": "18:00", "minutes": 60 },
+    { "date": "2026-12-19", "start": "11:00", "minutes": 60 },
+    { "date": "2026-12-22", "start": "10:00", "minutes": 60 },
+    { "date": "2027-01-02", "start": "15:00", "minutes": 60 }
+  ]
+}

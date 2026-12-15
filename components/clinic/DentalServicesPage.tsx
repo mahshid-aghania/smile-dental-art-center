@@ -72,7 +72,7 @@ export function DentalServicesPage() {
               attention.
             </p>
             <Link
-              href={CLINIC.pages.appointments}
+              href={CLINIC.pages.book}
               className="mt-8 inline-block rounded-lg border-2 border-[var(--clinic-gold)] px-6 py-3 text-sm font-semibold text-[var(--clinic-gold)] transition hover:bg-[var(--clinic-gold)] hover:text-white"
             >
               Appointment Request
@@ -100,7 +100,7 @@ export function DentalServicesPage() {
               ))}
             </ul>
             <Link
-              href={CLINIC.pages.appointments}
+              href={CLINIC.pages.book}
               className="clinic-btn-primary mt-8 inline-block px-8 py-3 text-sm"
             >
               Make Appointment

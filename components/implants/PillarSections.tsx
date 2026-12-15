@@ -32,7 +32,7 @@ export function PillarHero({ crumbs }: { crumbs: Crumb[] }) {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={CLINIC.pages.appointments}
+              href={CLINIC.pages.book}
               className="clinic-btn-primary inline-block px-8 py-3 text-center text-sm"
             >
               Book a Consultation

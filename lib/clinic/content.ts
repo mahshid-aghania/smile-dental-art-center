@@ -29,6 +29,7 @@ export const CLINIC = {
     gallery: "/gallery",
     contact: "/contact-us",
     appointments: "/appointments",
+    book: "/book",
     blog: "/blog",
     news: "/news",
   },
@@ -118,7 +119,7 @@ export const NAV_ITEMS = [
     children: SERVICE_NAV_ITEMS,
   },
   { label: "Contact Us", href: CLINIC.pages.contact },
-  { label: "Appointment Request", href: CLINIC.pages.appointments },
+  { label: "Appointment Request", href: CLINIC.pages.book },
 ] as const;
 
 export const HIGHLIGHT_SERVICES = [
