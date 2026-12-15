@@ -1,8 +1,37 @@
 import { CLINIC } from "@/lib/clinic/content";
 
+/**
+ * Genuine photographs of Dr. Neda Kadivar. Converted from clinic photos
+ * already in this repo (crop, resize, WebP/AVIF only — no retouching).
+ *
+ * portrait: `public/clinic/dr-neda-portrait.jpg` (Canon EOS R5, 7 Sep 2023),
+ * the same frame as the original site file Dr-Neda-1-1.jpeg and
+ * `public/clinic/about-us/dr-neda.jpg`.
+ * secondary / Open Graph: crops of `public/clinic/hero-dr.jpg`.
+ */
+export const DR_KADIVAR_ALT =
+  "Dr. Neda Kadivar, DDS, family dentist at Smile Dental Arts Centre in Markham";
+
 export const DR_KADIVAR_IMAGES = {
-  portrait: "/clinic/team/dr-kadivar-portrait.png",
-  secondary: "/clinic/team/dr-kadivar-secondary.png",
+  portrait: {
+    src: "/clinic/dr-neda-kadivar/portrait.webp",
+    width: 700,
+    height: 1049,
+    alt: DR_KADIVAR_ALT,
+  },
+  secondary: {
+    src: "/clinic/dr-neda-kadivar/treatment-room.webp",
+    width: 1087,
+    height: 1630,
+    alt: "Dr. Neda Kadivar, DDS, in a treatment room at Smile Dental Arts Centre in Markham",
+  },
+} as const;
+
+export const DR_KADIVAR_OG_IMAGE = {
+  src: "/clinic/dr-neda-kadivar/og.webp",
+  width: 1200,
+  height: 630,
+  alt: DR_KADIVAR_ALT,
 } as const;
 
 export const DR_KADIVAR_AFFILIATIONS = [

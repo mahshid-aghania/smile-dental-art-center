@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { ClinicPageView } from "@/components/clinic/ClinicPageView";
 import { SchemaJsonLd } from "@/components/implants/SchemaJsonLd";
+import { DR_KADIVAR_IMAGES, DR_KADIVAR_OG_IMAGE } from "@/lib/clinic/dr-kadivar";
 import {
   getAllClinicSlugs,
   getClinicPage,
@@ -10,7 +11,9 @@ import {
   stripBrandSuffix,
 } from "@/lib/clinic/pages";
 import { SITE_URL } from "@/lib/implants/data";
-import { breadcrumbSchema, graph, type Crumb } from "@/lib/implants/schema";
+import { breadcrumbSchema, doctorPersonSchema, graph, type Crumb } from "@/lib/implants/schema";
+
+const DOCTOR_PATH = "about-us/dr-neda-kadivar";
 
 type PageProps = {
   params: Promise<{ slug: string[] }>;
@@ -50,6 +53,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = page.paragraphs[0]?.slice(0, 160) ?? page.heading;
   const canonical = `/${path}`;
   const title = stripBrandSuffix(page.title);
+  const socialImages =
+    path === DOCTOR_PATH
+      ? [
+          {
+            url: DR_KADIVAR_OG_IMAGE.src,
+            width: DR_KADIVAR_OG_IMAGE.width,
+            height: DR_KADIVAR_OG_IMAGE.height,
+            alt: DR_KADIVAR_OG_IMAGE.alt,
+          },
+        ]
+      : ["/clinic/implants-hero.png"];
 
   return {
     title,
@@ -60,13 +74,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: canonical,
       title,
       description,
-      images: ["/clinic/implants-hero.png"],
+      images: socialImages,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/clinic/implants-hero.png"],
+      images: socialImages,
     },
   };
 }
@@ -81,6 +95,9 @@ export default async function ClinicSlugPage({ params }: PageProps) {
   const description = page.paragraphs[0]?.slice(0, 200) ?? page.heading;
   const isService = path.startsWith("dental-services");
 
+  const isDoctor = path === DOCTOR_PATH;
+  const doctorPortrait = `${SITE_URL}${DR_KADIVAR_IMAGES.portrait.src}`;
+
   const webPage = {
     "@type": "WebPage",
     "@id": `${SITE_URL}${canonical}#webpage`,
@@ -91,6 +108,7 @@ export default async function ClinicSlugPage({ params }: PageProps) {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#clinic` },
     publisher: { "@id": `${SITE_URL}/#clinic` },
+    ...(isDoctor ? { image: doctorPortrait } : {}),
   };
 
   const serviceNode = isService
@@ -111,6 +129,12 @@ export default async function ClinicSlugPage({ params }: PageProps) {
 
   const nodes: object[] = [webPage, breadcrumbSchema(buildCrumbs(slug))];
   if (serviceNode) nodes.push(serviceNode);
+  if (isDoctor) {
+    nodes.push({
+      ...doctorPersonSchema(),
+      image: doctorPortrait,
+    });
+  }
 
   return (
     <>
