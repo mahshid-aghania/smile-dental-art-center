@@ -116,7 +116,7 @@ export function ClinicPageView({ path, page }: ClinicPageViewProps) {
           <p className="mb-6 text-[var(--clinic-muted)]">
             Prefer to choose an open time?{" "}
             <Link href="/book" className="clinic-link">
-              Pick a time and request it on WhatsApp
+              Pick a time on the booking calendar
             </Link>
             , or use the form below.
           </p>
