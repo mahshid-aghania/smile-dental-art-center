@@ -7,7 +7,7 @@ import { CLINIC } from "@/lib/clinic/content";
 
 const TITLE = "Book an Appointment";
 const DESCRIPTION =
-  "Request an appointment at Smile Dental Arts Centre in Markham. Choose an open time over the next four weeks and send it on WhatsApp. The clinic confirms your visit in the chat.";
+  "Request an appointment at Smile Dental Arts Centre in Markham. Choose an open time over the next four weeks and send your request online. The clinic contacts you to confirm your visit.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -52,8 +52,8 @@ export default async function BookPage() {
         Request an appointment
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--clinic-muted)]">
-        Choose an open hour, add your name and the reason for your visit, then send the request on
-        WhatsApp. The clinic confirms the time in the chat. This page does not store your details.
+        Choose an open hour, add your name, phone number and the reason for your visit, then send the
+        request. The clinic will contact you to confirm the time.
       </p>
       <p className="mt-2 text-sm text-[var(--clinic-muted)]">
         Prefer to call?{" "}

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 
 import {
   CALENDAR_HOURS_SUMMARY,
@@ -9,7 +15,7 @@ import {
   type AppointmentDay,
   type CalendarWeek,
 } from "@/lib/booking-slots";
-import { appointmentRequestMessage, whatsAppBookingUrl } from "@/lib/whatsapp";
+import { submitToFormspree } from "@/lib/formspree";
 import { cn } from "@/lib/utils";
 
 const inputClass =
@@ -85,17 +91,6 @@ function dayMessage(day: AppointmentDay): string | null {
   return null;
 }
 
-function WhatsAppGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true" focusable="false">
-      <path
-        fill="currentColor"
-        d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.4a10 10 0 0 0 4.65 1.14h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.9c-.24.68-1.4 1.3-1.94 1.38-.5.07-1.12.1-1.81-.11-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.24-.26.64-.38 1.02-.38.12 0 .23 0 .33.01.3.01.45.03.65.5.24.58.82 2 .89 2.15.07.14.12.32.02.51-.1.19-.14.31-.28.48-.14.16-.29.37-.42.49-.14.13-.28.28-.12.54.16.26.7 1.16 1.51 1.88 1.04.92 1.91 1.21 2.18 1.34.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.1 1.54.73 1.8.86.27.13.44.19.51.3.06.11.06.64-.18 1.32z"
-      />
-    </svg>
-  );
-}
-
 export function BookingCalendar({ nowIso }: { nowIso: string }) {
   const [now, setNow] = useState(() => new Date(nowIso));
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -104,6 +99,8 @@ export function BookingCalendar({ nowIso }: { nowIso: string }) {
   const [name, setName] = useState("");
   const [reason, setReason] = useState("");
   const [phone, setPhone] = useState("");
+  const [submitState, setSubmitState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 60_000);
@@ -118,18 +115,33 @@ export function BookingCalendar({ nowIso }: { nowIso: string }) {
   const focused = focusDate ?? day?.date ?? null;
   const nameOk = name.trim().length > 0;
   const reasonOk = reason.trim().length > 0;
-  const message =
-    day && slot && nameOk && reasonOk
-      ? appointmentRequestMessage({
-          name,
-          reason,
-          phone,
-          dateEn: day.dateEn,
-          timeEn: slot.timeEn,
-        })
-      : null;
-  const requestUrl = message ? whatsAppBookingUrl(message) : null;
+  const phoneOk = phone.trim().length > 0;
+  const ready = Boolean(day && slot && nameOk && reasonOk && phoneOk);
   const status = day ? dayMessage(day) : null;
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!day || !slot || !ready || submitState === "loading") return;
+    const when = `${day.dateEn} at ${slot.timeEn}`;
+    setSubmitState("loading");
+    setFeedback(null);
+    const result = await submitToFormspree("appointment", {
+      fullName: name.trim(),
+      phone: phone.trim(),
+      reason: reason.trim(),
+      requestedDate: day.dateEn,
+      requestedTime: `${slot.timeEn} (America/Toronto)`,
+    });
+    if (!result.ok) {
+      setSubmitState("error");
+      setFeedback(result.message);
+      return;
+    }
+    setSubmitState("success");
+    setFeedback(`Thank you! We received your request for ${when}. The clinic will contact you to confirm.`);
+    setSelectedStart(null);
+    setReason("");
+  };
 
   const chooseDay = (next: AppointmentDay) => {
     setFocusDate(next.date);
@@ -270,7 +282,7 @@ export function BookingCalendar({ nowIso }: { nowIso: string }) {
           </div>
         ) : null}
 
-        <form className="mt-6 space-y-4" onSubmit={(event) => event.preventDefault()}>
+        <form className="mt-6 space-y-4" onSubmit={(event) => void onSubmit(event)}>
           <label className="block space-y-1.5" htmlFor="book-name">
             <span className="text-sm font-medium text-[var(--clinic-navy)]">
               Name <span className="text-red-500">*</span>
@@ -301,11 +313,14 @@ export function BookingCalendar({ nowIso }: { nowIso: string }) {
             />
           </label>
           <label className="block space-y-1.5" htmlFor="book-phone">
-            <span className="text-sm font-medium text-[var(--clinic-navy)]">Phone <span className="font-normal text-[var(--clinic-muted)]">(optional)</span></span>
+            <span className="text-sm font-medium text-[var(--clinic-navy)]">
+              Phone <span className="text-red-500">*</span>
+            </span>
             <input
               id="book-phone"
               name="phone"
               type="tel"
+              required
               inputMode="tel"
               autoComplete="tel"
               value={phone}
@@ -317,28 +332,27 @@ export function BookingCalendar({ nowIso }: { nowIso: string }) {
 
           <p className="text-sm text-[var(--clinic-navy)]" aria-live="polite">
             {day && slot ? `${day.dateEn} at ${slot.timeEn}.` : "Choose an open time."}
-            {day && slot && (!nameOk || !reasonOk) ? " Add your name and reason to continue." : ""}
+            {day && slot && (!nameOk || !reasonOk || !phoneOk) ? " Add your name, reason and phone number to continue." : ""}
           </p>
 
-          {requestUrl ? (
-            <a
-              id="book-whatsapp"
-              href={requestUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="clinic-btn-primary inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 text-sm"
+          {feedback ? (
+            <p
+              className={cn("text-sm", submitState === "success" ? "text-green-700" : "text-red-600")}
+              role="status"
             >
-              <WhatsAppGlyph />
-              Request on WhatsApp
-            </a>
-          ) : (
-            <button type="button" disabled className="clinic-btn-primary inline-flex min-h-11 items-center gap-2 px-6 py-3 text-sm opacity-60">
-              <WhatsAppGlyph />
-              Request on WhatsApp
-            </button>
-          )}
+              {feedback}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={!ready || submitState === "loading"}
+            className="clinic-btn-primary inline-flex min-h-11 items-center justify-center px-6 py-3 text-sm disabled:opacity-60"
+          >
+            {submitState === "loading" ? "Sending…" : "Request appointment"}
+          </button>
           <p className="text-xs text-[var(--clinic-muted)]">
-            WhatsApp opens with your request. The clinic confirms the time in the chat. Nothing is saved on this site.
+            This is a request. The clinic will contact you to confirm the time.
           </p>
         </form>
       </section>
